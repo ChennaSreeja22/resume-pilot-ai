@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual Environment
+venv/
+.env/
+
+# Environment Variables
+.env
+
+# Streamlit Cache
+.streamlit/
+
+# IDE Files
+.vscode/
+.idea/
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# Python Cache
+.pytest_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Build Files
+dist/
+build/
+
+# Misc
+*.log
