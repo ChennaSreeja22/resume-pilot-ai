@@ -1,4 +1,5 @@
 import streamlit as st
+import time
 
 from graph import graph
 from utils.pdf_reader import extract_text
@@ -46,7 +47,10 @@ if "analysis_complete" not in st.session_state:
     st.session_state.analysis_complete = False
 
 if "uploaded_filename" not in st.session_state:
-    st.session_state.uploaded_filename = None    
+    st.session_state.uploaded_filename = None 
+
+if "pipeline_time" not in st.session_state:
+    st.session_state.pipeline_time = None       
 
 # -----------------------------
 # Header
@@ -108,8 +112,14 @@ if uploaded_file:
 
         with st.spinner("🤖 Coordinating multiple AI agents..."):
 
+            start_time = time.perf_counter()
+
             result = graph.invoke(state)
 
+            end_time = time.perf_counter()
+            total_time = end_time - start_time
+
+            st.session_state.pipeline_time = total_time
             st.session_state.analysis_result = result
             st.session_state.analysis_complete = True
 
@@ -122,6 +132,11 @@ if st.session_state.analysis_complete:
     result = st.session_state.analysis_result
 
     st.success("✅ Analysis Completed Successfully")
+
+    st.metric(
+        "⏱️ Total Pipeline Time",
+        f'{st.session_state.pipeline_time:.2f} seconds'
+    ) 
 
     st.markdown("# 📋 Analysis Results")
 
